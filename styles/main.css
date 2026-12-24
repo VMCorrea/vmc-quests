@@ -1,0 +1,87 @@
+.vq {
+  --accent: #89dfc7;
+  --edge: #384355;
+  --panel: #202833;
+  color: #e8edf5;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.vq .window-content { padding: 0; background: #151b24; color: inherit; }
+.vq :is(h2,h3,h4) { font-family: inherit; color: inherit; border: 0; margin: 8px 0; }
+.vq :is(h3,h4) { color: var(--accent); font-size: 14px; }
+.vq h4 { margin-top: 22px; text-transform: uppercase; letter-spacing: 1px; }
+.vq h2:has(> button[data-action="category"]) { display: flex; align-items: center; gap: 16px; }
+.vq :is(main,nav,section,header:not(.window-header),footer) button:not(:where(prose-mirror *)) {
+  width: auto;
+  height: auto;
+  min-height: 30px;
+  padding: 5px 10px;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: var(--panel);
+  color: #e8edf5;
+  line-height: 1.4;
+  white-space: normal;
+}
+.vq button[data-action]:is(:hover,.chosen,[data-action="save"],[data-action="new"]) {
+  background: #244841;
+  border-color: #458b78;
+  color: var(--accent);
+}
+.vq-layout { display: grid; grid-template-columns: 22% 1fr; height: 100%; min-height: 0; }
+.vq-layout :is(main,nav) { overflow: auto; min-width: 0; padding: 18px; }
+.vq-layout nav { background: #10151c; border-right: 1px solid var(--edge); padding: 12px; }
+.vq nav > button { justify-content: space-between; width: 100%; margin-bottom: 5px; text-align: left; }
+.vq small { color: #afbcd0; font-size: 13px; }
+.vq-row, .vq-field, .vq footer, .vq-check { display: flex; gap: 8px; align-items: center; }
+.vq-row { margin: 9px 0; flex-wrap: wrap; }
+.vq-row > :is(h2,strong,small,span,input,button[data-action="open"]), .vq-field > div { flex: 1; min-width: 0; }
+.vq-row > select { width: auto; max-width: 190px; }
+.vq-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(215px,100%),1fr)); gap: 12px; margin-top: 18px; }
+.vq main button.vq-tile { display: flex; flex-direction: column; padding: 0; text-align: left; overflow: hidden; align-items: stretch; }
+.vq main button[hidden] { display: none; }
+.vq-tile span { display: grid; gap: 6px; padding: 14px; flex: 1; }
+.vq-tile strong { font-size: 17px; }
+.vq progress { width: 100%; height: 5px; accent-color: var(--accent); }
+.vq :is(main,.vq-tile,.vq-detail) > img { width: 100%; height: 135px; object-fit: cover; border: none; }
+.vq-list { grid-template-columns: 1fr; }
+.vq .vq-list button.vq-tile { flex-direction: row; align-items: center; }
+.vq-list .vq-tile img { width: 90px; height: 90px; }
+.vq main > .vq-row + .vq-detail { margin-top: 20px; }
+.vq-detail p img { width: 32px; vertical-align: middle; }
+.vq-detail h3 { margin-top: 20px; }
+.vq-detail p { white-space: pre-wrap; }
+.vq-field, .vq fieldset { padding: 9px 0; border: 0; border-bottom: 1px solid var(--edge); }
+.vq main :is(input:not([type="checkbox"]),select,textarea) { color: inherit; background: #10151c; border: 1px solid var(--edge); }
+.vq main input[type="number"] { width: 65px; display: block; }
+.vq main label { display: block; margin: 8px 0; }
+.vq main label.vq-check { display: flex; font-size: 12px; }
+.vq .vq-field:has(prose-mirror) { position: relative; }
+.vq main .vq-field:has(prose-mirror) > .vq-check {
+  position: absolute;
+  top: 9px;
+  right: 0;
+  margin: 0;
+}
+/* Foundry uses a flex column to size the absolutely positioned editing surface. */
+.vq .vq-field prose-mirror {
+  height: clamp(220px, 32vh, 360px);
+  margin-top: 8px;
+}
+.vq .vq-field prose-mirror .editor-container {
+  min-height: 0;
+  background: #10151c;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+}
+.vq .vq-field prose-mirror .editor-container:focus-within { border-color: var(--accent); }
+.vq .vq-field prose-mirror .editor-content { padding: 8px 12px; }
+.vq footer { position: sticky; bottom: -18px; padding: 12px; background: #151b24; justify-content: flex-end; z-index: 2; }
+.vq-complete { color: #89dfc7; }
+.vq-fail { color: #f79b94; }
+#vq-tracker { position: fixed; z-index: 65; max-height: 75vh; max-width: 95vw; overflow: auto; pointer-events: auto;
+  border: 1px solid var(--edge); border-radius: 9px; padding: 0 12px; box-shadow: 0 6px 20px #0004; }
+#vq-tracker header { cursor: move; user-select: none; touch-action: none; }
+#vq-tracker section { padding-bottom: 10px; border-top: 1px solid var(--edge); }
+#vq-tracker button { background: transparent; border: none; padding: 2px; color: var(--accent); }

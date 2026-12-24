@@ -1,0 +1,13 @@
+{
+  "id": "vmc-quests",
+  "title": "VMC Quests",
+  "description": "Diário de missões, murais públicos e rastreador individual para a campanha.",
+  "version": "0.1.1",
+  "compatibility": {"minimum": "14", "verified": "14"},
+  "esmodules": ["scripts/main.mjs"],
+  "styles": ["styles/main.css"],
+  "languages": [
+    {"lang":"pt-BR","name":"Português (Brasil)","path":"lang/pt-BR.json"},
+    {"lang":"en","name":"English","path":"lang/en.json"}
+  ]
+}
